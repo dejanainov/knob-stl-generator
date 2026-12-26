@@ -1,4 +1,4 @@
-# Replacement knob STL generator (D-shaft or round)
+# Replacement knob STL generator (D-shaft, double-flat or round)
 
 Type in your shaft measurements, download an STL. Runs in the browser, nothing to install:
 **https://dejanainov.github.io/deo/knob/** · [srpski](https://dejanainov.github.io/deo/stl/)
@@ -7,7 +7,7 @@ Type in your shaft measurements, download an STL. Runs in the browser, nothing t
 
 ```js
 const K = require('./knob.js');
-const p = { d: 6, flat: 4.5, depth: 12, D: 35, H: 22, gap: 0.15, ugao: 0 }; // mm; flat: 0 = round; ugao = pointer angle
+const p = { d: 6, flat: 4.5, depth: 12, D: 35, H: 22, gap: 0.15, ugao: 0 }; // mm; flat: 0 = round; dd: true = two opposite flats; ugao = pointer angle
 if (K.proveri(p) === '') require('fs').writeFileSync('knob.stl', Buffer.from(K.stl(K.mreza(p).concat(K.crtica(p)))));
 ```
 
